@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.3 (31 December 2026)
+
+- **Colour:** in the light theme, surfaces are warm off-white again, not white: `--paper`, `--paper-raised`, `--paper-sunk`, `--rule` and `--rule-strong`. Dark and print are the same.
+
 ## 0.2.2 (31 December 2026)
 
 - **Fixed:** `Segmented` calls `onChange` at once again. A frame later, as in 0.2.1, left what came next working on the old choice.

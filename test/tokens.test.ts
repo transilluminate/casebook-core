@@ -80,3 +80,7 @@ test('every custom property used is one that exists', () => {
     [],
   );
 });
+
+test('nothing is read on plain white, but on paper', () => {
+  for (const surface of surfaces) assert.notEqual(light[surface]!.toLowerCase(), '#ffffff');
+});

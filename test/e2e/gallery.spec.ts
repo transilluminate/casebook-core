@@ -162,7 +162,9 @@ test('changing its mind half way, the marker goes on from where it is', async ({
 
 test('nothing moves while nothing is happening', async ({ page }) => {
   const moving = async () => {
-    await page.waitForTimeout(600);
+    // Once whatever has just opened has arrived, however slow the machine. What never ends never gets past this.
+    await page.waitForTimeout(100);
+    await page.waitForFunction(() => !document.getAnimations().some((a) => a.playState === 'running'), null, { timeout: 5000 });
     return page.evaluate(async () => {
       let seen = 0;
       for (const end = performance.now() + 500; performance.now() < end;) {
