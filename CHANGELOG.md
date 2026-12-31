@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.4 (31 December 2026)
+
+- **Fixed:** a `Dialog` given `fit` was a little narrower than its content, which then scrolled sideways.
+- Each stylesheet can be imported on its own, such as `casebook-core/overlays.css`, for an app that is moving over in steps.
+
 ## 0.2.3 (31 December 2026)
 
 - **Colour:** in the light theme, surfaces are warm off-white again, not white: `--paper`, `--paper-raised`, `--paper-sunk`, `--rule` and `--rule-strong`. Dark and print are the same.

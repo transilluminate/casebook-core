@@ -37,6 +37,14 @@ test('a dialog holds the keyboard, and gives it back', async ({ page }) => {
   await expect(opener).toBeFocused();
 });
 
+test('a dialog told how wide its content is makes room for all of it', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.getByRole('button', { name: 'Open a wide picture' }).click();
+  const body = page.getByRole('dialog', { name: 'A wide picture' }).locator('.dialog__body');
+  await expect(body).toBeVisible();
+  expect(await body.evaluate((e) => e.scrollWidth - e.clientWidth)).toBe(0);
+});
+
 test('settings apply at once, and are there next time', async ({ page }) => {
   await page.getByRole('button', { name: 'Open settings' }).click();
   await page.getByRole('radio', { name: 'Dark' }).check();

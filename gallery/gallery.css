@@ -42,3 +42,9 @@
 .gallery__pages [aria-current] {
   color: var(--ink);
 }
+.gallery__wide {
+  width: 900px;
+  padding: var(--space-5) 0;
+  text-align: center;
+  background: var(--paper-sunk);
+}

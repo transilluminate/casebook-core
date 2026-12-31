@@ -25,6 +25,7 @@ const settings = createSettings(createStorage('casebook-core-gallery'), { shortc
 function Gallery() {
   const { shortcuts } = settings.use();
   const [open, setOpen] = useState(false);
+  const [wide, setWide] = useState(false);
   const [menu, setMenu] = useState<ReturnType<typeof askedAt> | null>(null);
   const [kind, setKind] = useState<'all' | 'ecg' | 'clip'>('all');
   const [tool, setTool] = useState('Select');
@@ -47,6 +48,9 @@ function Gallery() {
           <div class="gallery__row">
             <button type="button" class="button" onClick={() => setOpen(true)}>
               Open settings
+            </button>
+            <button type="button" class="button button--quiet" onClick={() => setWide(true)}>
+              Open a wide picture
             </button>
             <button type="button" class="button button--quiet">
               Quiet
@@ -172,6 +176,9 @@ function Gallery() {
           ['Sources and licences', '#sources'],
         ]}
       />
+      <Dialog open={wide} onClose={() => setWide(false)} title="A wide picture" fit={900}>
+        <div class="gallery__wide">900 pixels wide</div>
+      </Dialog>
       <Dialog open={open} onClose={() => setOpen(false)} title="Settings">
         <SettingsFields settings={settings}>
           <label class="option">

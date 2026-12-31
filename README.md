@@ -13,7 +13,7 @@ Then open http://127.0.0.1:4750 for the gallery: every control on one page.
 
 Each app pins a version, so a change here reaches an app only when that app takes it:
 
-    pnpm add "git+https://github.com/transilluminate/casebook-core.git#v0.2.3"
+    pnpm add "git+https://github.com/transilluminate/casebook-core.git#v0.2.4"
 
 ```ts
 import 'casebook-core/fonts.css';
@@ -38,7 +38,7 @@ resolve: { dedupe: ['preact', 'lucide-preact'] },
 | ------------------- | ------------------------------------------------------------------------------------------------------------- |
 | `styles/tokens.css` | Colours, type, space, corners and depth, in light, dark and print. **The only place colours live.**           |
 | `styles/fonts.css`  | Atkinson Hyperlegible and Source Serif, self-hosted                                                           |
-| `styles/core.css`   | The page and every shared control                                                                             |
+| `styles/core.css`   | The page and every shared control. An app moving over can take its parts one at a time, e.g. `overlays.css`   |
 | `src/`              | `Dialog`, `Menu`, `Pop`, `Segmented`, `SettingsFields`, `Footer`, `slides`, `createSettings`, `createStorage` |
 | `gallery/`          | All of it on one page, which the browser tests drive                                                          |
 

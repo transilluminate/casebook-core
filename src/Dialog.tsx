@@ -42,7 +42,7 @@ export function Dialog({ open, onClose, title, variant = 'centre', fit, onEscape
       aria-labelledby={heading}
       style={
         fit
-          ? { width: `min(max(40rem, calc(${Math.ceil(fit)}px + 2 * var(--space-4) + 2px)), calc(100% - 2 * var(--space-4)))` }
+          ? { width: `min(max(40rem, calc(${Math.ceil(fit)}px + 2 * var(--space-5) + 2px)), calc(100% - 2 * var(--space-4)))` }
           : undefined
       }
       onClose={() => {

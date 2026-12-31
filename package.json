@@ -1,6 +1,6 @@
 {
   "name": "casebook-core",
-  "version": "0.2.3",
+  "version": "0.2.4",
   "description": "The shared look and controls of Casebook, Casebook Media and Prescribing Scope Builder.",
   "private": true,
   "license": "MIT",
@@ -18,9 +18,7 @@
   ],
   "exports": {
     ".": "./src/index.ts",
-    "./fonts.css": "./styles/fonts.css",
-    "./tokens.css": "./styles/tokens.css",
-    "./core.css": "./styles/core.css"
+    "./*.css": "./styles/*.css"
   },
   "scripts": {
     "dev": "vite",
