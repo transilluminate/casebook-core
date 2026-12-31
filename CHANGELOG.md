@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.2.0 (31 December 2026)
+
+Movement, all of it skipped when the reader or their device asks for less.
+
+- **What is on slides to the next choice:** `Segmented` does it already. Put `.slides` round any other row of buttons (`aria-pressed`) or links (`aria-current`), and add `.slides--line` for a line under it. CSS only. A browser that can't slide it moves it straight there.
+- **Arriving:** dialogs rise, and menus and panels grow from where they were asked for.
+- **Pressing:** buttons give a little.
+- **High contrast:** what is on has an outline when a device uses its own colours.
+- **Selected text** takes the accent tint.
+- New tokens: `--duration-slide` and `--ease`.
+
 ## 0.1.0 (31 December 2026)
 
 The first version. Tokens, fonts and the dialog come from Casebook; the menu, pop-up panel and segmented choice from Casebook Media.

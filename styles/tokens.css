@@ -93,6 +93,8 @@
   --radius: 8px; /* buttons and fields */
   --radius-card: 12px; /* cards, menus, dialogs */
   --duration: 140ms;
+  --duration-slide: 240ms; /* something crossing the page, not only changing where it is */
+  --ease: cubic-bezier(0.25, 0.8, 0.25, 1); /* quick away, gentle in */
 }
 
 @media (prefers-color-scheme: dark) {
@@ -157,12 +159,14 @@
 @media (prefers-reduced-motion: reduce) {
   :root {
     --duration: 0ms;
+    --duration-slide: 0ms;
   }
 }
 
 /* Reader settings (src/settings.ts) override the device. */
 :root[data-motion='reduce'] {
   --duration: 0ms;
+  --duration-slide: 0ms;
 }
 :root[data-spacing='wide'] {
   --leading: 1.9;

@@ -31,6 +31,10 @@ a {
 a:hover {
   text-decoration-thickness: 2px;
 }
+::selection {
+  color: var(--accent-soft-ink);
+  background: var(--accent-soft);
+}
 :focus-visible {
   outline: 2px solid var(--focus);
   outline-offset: 2px;

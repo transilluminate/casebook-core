@@ -137,6 +137,7 @@ input:is([type='checkbox'], [type='radio'], [type='range']) {
   white-space: nowrap;
   color: var(--ink-muted);
   border-radius: var(--radius-small);
+  transition: color var(--duration);
 }
 /* Always as wide as it would be when it is on, so choosing one doesn't shift the rest. */
 .segmented span::after {

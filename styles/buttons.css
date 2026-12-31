@@ -17,7 +17,12 @@
   cursor: pointer;
   transition:
     background-color var(--duration),
-    border-color var(--duration);
+    border-color var(--duration),
+    scale var(--duration) var(--ease);
+}
+/* Gives a little under a press. */
+:is(.button, .icon-button, .tool):active:not(:disabled, [aria-disabled='true']) {
+  scale: 0.97;
 }
 .button:hover:not(:disabled) {
   background: color-mix(in srgb, var(--accent) 88%, var(--ink));
@@ -68,7 +73,10 @@
   border: 0;
   border-radius: var(--radius);
   cursor: pointer;
-  transition: background-color var(--duration);
+  transition:
+    color var(--duration),
+    background-color var(--duration),
+    scale var(--duration) var(--ease);
 }
 .icon-button:hover:not(:disabled) {
   color: var(--ink);
@@ -121,7 +129,10 @@
   border: 0;
   border-radius: var(--radius);
   cursor: pointer;
-  transition: background-color var(--duration);
+  transition:
+    color var(--duration),
+    background-color var(--duration),
+    scale var(--duration) var(--ease);
 }
 .tool:hover:not(:disabled) {
   background: var(--paper-sunk);

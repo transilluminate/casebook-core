@@ -26,6 +26,8 @@ function Gallery() {
   const [open, setOpen] = useState(false);
   const [menu, setMenu] = useState<ReturnType<typeof askedAt> | null>(null);
   const [kind, setKind] = useState<'all' | 'ecg' | 'clip'>('all');
+  const [tool, setTool] = useState('Select');
+  const [page, setPage] = useState(0);
   const [on, setOn] = useState(true);
   const [said, setSaid] = useState('Nothing yet');
   const act = (name: string) => ({ name, work: () => setSaid(name) });
@@ -62,12 +64,13 @@ function Gallery() {
             </button>
           </div>
           <div class="gallery__row">
-            <button type="button" class="tool" aria-pressed="true">
-              Select
-            </button>
-            <button type="button" class="tool" aria-pressed="false">
-              Box
-            </button>
+            <div class="gallery__tools slides" role="group" aria-label="Tools">
+              {['Select', 'Box', 'A longer one'].map((t) => (
+                <button key={t} type="button" class="tool" aria-pressed={tool === t} onClick={() => setTool(tool === t ? '' : t)}>
+                  {t}
+                </button>
+              ))}
+            </div>
             <button type="button" class="icon-button" aria-label="Settings" onClick={() => setOpen(true)}>
               <Cog size={20} aria-hidden="true" />
             </button>
@@ -80,6 +83,25 @@ function Gallery() {
               </label>
             </Pop>
           </div>
+        </section>
+
+        <section class="card">
+          <h2>Pages</h2>
+          <nav class="gallery__pages slides slides--line" aria-label="Pages">
+            {['Library', 'Find an ECG', 'Find a clip'].map((name, i) => (
+              <a
+                key={name}
+                href={`#page-${i}`}
+                aria-current={page === i ? 'page' : undefined}
+                onClick={(e) => {
+                  e.preventDefault();
+                  setPage(i);
+                }}
+              >
+                {name}
+              </a>
+            ))}
+          </nav>
         </section>
 
         <section class="card">

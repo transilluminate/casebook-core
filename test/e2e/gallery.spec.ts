@@ -1,5 +1,5 @@
 import { AxeBuilder } from '@axe-core/playwright';
-import { expect, test } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
 
 test.beforeEach(async ({ page }) => {
   await page.goto('/');
@@ -99,4 +99,48 @@ test('nothing runs off a phone, at the largest text', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 700 });
   await page.evaluate(() => document.documentElement.style.setProperty('--text-scale', '1.3'));
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+});
+
+/** Where a row's marker is, against whatever is on in it: left, top, right and bottom, all 0 once it has arrived. */
+const off = (page: Page, row: string, on: string) =>
+  page.locator(row).evaluate((el, chosen) => {
+    const s = getComputedStyle(el, '::before');
+    const [r, c] = [el, el.querySelector(chosen)!].map((e) => e.getBoundingClientRect()) as [DOMRect, DOMRect];
+    return [
+      c.left - r.left - parseFloat(s.left),
+      r.right - c.right - parseFloat(s.right),
+      r.top + el.clientHeight - c.bottom - parseFloat(s.bottom),
+    ]
+      .map(Math.abs)
+      .reduce((a, b) => Math.max(a, b));
+  }, on);
+
+for (const [what, row, on, choose] of [
+  [
+    'segment',
+    '.segmented:has([name=kind])',
+    'input:checked + span',
+    (p: Page) => p.getByRole('radio', { name: 'Clips' }).check(),
+  ],
+  ['tool', '.gallery__tools', '[aria-pressed=true]', (p: Page) => p.getByRole('button', { name: 'A longer one' }).click()],
+  ['page', '.gallery__pages', '[aria-current]', (p: Page) => p.getByRole('link', { name: 'Find a clip' }).click()],
+] as const) {
+  test(`what is on slides to the next ${what}`, async ({ page }) => {
+    await page.evaluate(() => document.documentElement.style.setProperty('--duration-slide', '1s'));
+    await expect.poll(() => off(page, row, on)).toBeLessThan(1);
+    await choose(page);
+    expect(await off(page, row, on)).toBeGreaterThan(10);
+    await expect.poll(() => off(page, row, on)).toBeLessThan(1);
+  });
+
+  test(`and goes straight to the next ${what} with less motion`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await choose(page);
+    expect(await off(page, row, on)).toBeLessThan(1);
+  });
+}
+
+test('a row with nothing on has no marker', async ({ page }) => {
+  await page.getByRole('button', { name: 'Select', exact: true }).click();
+  expect(await page.locator('.gallery__tools').evaluate((el) => getComputedStyle(el, '::before').content)).toBe('none');
 });

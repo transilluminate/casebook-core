@@ -167,3 +167,38 @@
   border-radius: var(--radius-card);
   box-shadow: var(--shadow-float);
 }
+
+/* Each arrives rather than appears: a dialog rises, a menu or panel grows from where it was asked for. They go at once. */
+.dialog,
+.dialog::backdrop,
+.menu,
+.pop__panel {
+  transition:
+    opacity var(--duration),
+    translate var(--duration-slide) var(--ease),
+    scale var(--duration) var(--ease);
+}
+.menu {
+  transform-origin: top left;
+}
+.pop__panel {
+  transform-origin: top right;
+}
+@starting-style {
+  .dialog[open],
+  .dialog[open]::backdrop,
+  .menu,
+  .pop__panel {
+    opacity: 0;
+  }
+  .dialog--centre[open] {
+    translate: 0 0.5rem;
+  }
+  .dialog--drawer[open] {
+    translate: 2rem 0;
+  }
+  .menu,
+  .pop__panel {
+    scale: 0.97;
+  }
+}
