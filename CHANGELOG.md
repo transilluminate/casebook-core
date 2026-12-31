@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.2 (31 December 2026)
+
+- **Fixed:** `Segmented` calls `onChange` at once again. A frame later, as in 0.2.1, left what came next working on the old choice.
+
 ## 0.2.1 (31 December 2026)
 
 - **Fixed:** in Safari, the marker under the page that is on pulsed for ever.

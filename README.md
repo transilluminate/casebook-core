@@ -13,7 +13,7 @@ Then open http://127.0.0.1:4750 for the gallery: every control on one page.
 
 Each app pins a version, so a change here reaches an app only when that app takes it:
 
-    pnpm add "git+https://github.com/transilluminate/casebook-core.git#v0.2.1"
+    pnpm add "git+https://github.com/transilluminate/casebook-core.git#v0.2.2"
 
 ```ts
 import 'casebook-core/fonts.css';

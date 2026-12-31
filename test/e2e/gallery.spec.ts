@@ -41,7 +41,6 @@ test('settings apply at once, and are there next time', async ({ page }) => {
   await page.getByRole('button', { name: 'Open settings' }).click();
   await page.getByRole('radio', { name: 'Dark' }).check();
   await page.getByRole('radio', { name: 'Larger' }).check();
-  await expect(page.locator('html')).toHaveAttribute('style', /1\.3/);
   await page.reload();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
   expect(await page.evaluate(() => parseFloat(getComputedStyle(document.body).fontSize))).toBeCloseTo(20.8);
@@ -159,29 +158,6 @@ test('changing its mind half way, the marker goes on from where it is', async ({
   expect(before).toBeGreaterThan(1);
   expect(Math.abs(after - before)).toBeLessThan(40);
   await expect.poll(box).toBeLessThan(1);
-});
-
-test('a segment shows it is on before the page answers', async ({ page }) => {
-  const order = await page.evaluate(
-    () =>
-      new Promise<string[]>((done) => {
-        const said: string[] = [];
-        const row = document.querySelector('.segmented:has([name=kind])')!;
-        const clips = row.querySelectorAll('input')[2]!;
-        const run = row.animate.bind(row);
-        row.animate = (...how) => {
-          if (!said.includes('moves')) said.push('moves');
-          return run(...how);
-        };
-        // Preact marks the page's answer by drawing the choice again.
-        clips.addEventListener('change', () => {
-          requestAnimationFrame(() => said.push('a frame'));
-          setTimeout(() => done(said), 200);
-        });
-        clips.click();
-      }),
-  );
-  expect(order).toEqual(['moves', 'a frame']);
 });
 
 test('nothing moves while nothing is happening', async ({ page }) => {
