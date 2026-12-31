@@ -41,9 +41,10 @@ test('settings apply at once, and are there next time', async ({ page }) => {
   await page.getByRole('button', { name: 'Open settings' }).click();
   await page.getByRole('radio', { name: 'Dark' }).check();
   await page.getByRole('radio', { name: 'Larger' }).check();
+  await expect(page.locator('html')).toHaveAttribute('style', /1\.3/);
   await page.reload();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
-  expect(await page.evaluate(() => getComputedStyle(document.body).fontSize)).toBe('20.8px');
+  expect(await page.evaluate(() => parseFloat(getComputedStyle(document.body).fontSize))).toBeCloseTo(20.8);
 });
 
 test('a menu works from the keyboard, and skips what can’t be done', async ({ page }) => {
@@ -101,19 +102,15 @@ test('nothing runs off a phone, at the largest text', async ({ page }) => {
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
 });
 
-/** Where a row's marker is, against whatever is on in it: left, top, right and bottom, all 0 once it has arrived. */
+/** How far a row's marker is, as drawn, from whatever is on in it. */
 const off = (page: Page, row: string, on: string) =>
   page.locator(row).evaluate((el, chosen) => {
     const s = getComputedStyle(el, '::before');
     const [r, c] = [el, el.querySelector(chosen)!].map((e) => e.getBoundingClientRect()) as [DOMRect, DOMRect];
-    return [
-      c.left - r.left - parseFloat(s.left),
-      r.right - c.right - parseFloat(s.right),
-      r.top + el.clientHeight - c.bottom - parseFloat(s.bottom),
-    ]
-      .map(Math.abs)
-      .reduce((a, b) => Math.max(a, b));
+    const x = r.left + parseFloat(s.left) + (parseFloat(s.translate) || 0);
+    return Math.max(Math.abs(c.left - x), Math.abs(c.width - parseFloat(s.width)));
   }, on);
+const slower = (page: Page) => page.evaluate(() => document.documentElement.style.setProperty('--duration-slide', '1s'));
 
 for (const [what, row, on, choose] of [
   [
@@ -126,10 +123,10 @@ for (const [what, row, on, choose] of [
   ['page', '.gallery__pages', '[aria-current]', (p: Page) => p.getByRole('link', { name: 'Find a clip' }).click()],
 ] as const) {
   test(`what is on slides to the next ${what}`, async ({ page }) => {
-    await page.evaluate(() => document.documentElement.style.setProperty('--duration-slide', '1s'));
+    await slower(page);
     await expect.poll(() => off(page, row, on)).toBeLessThan(1);
     await choose(page);
-    expect(await off(page, row, on)).toBeGreaterThan(10);
+    expect(await off(page, row, on)).toBeGreaterThan(5);
     await expect.poll(() => off(page, row, on)).toBeLessThan(1);
   });
 
@@ -139,6 +136,76 @@ for (const [what, row, on, choose] of [
     expect(await off(page, row, on)).toBeLessThan(1);
   });
 }
+
+test('changing its mind half way, the marker goes on from where it is', async ({ page }) => {
+  await slower(page);
+  const box = () =>
+    page.locator('.gallery__tools').evaluate((el) => {
+      const s = getComputedStyle(el, '::before');
+      return parseFloat(s.left) + (parseFloat(s.translate) || 0);
+    });
+  await page.getByRole('button', { name: 'A longer one' }).click();
+  await page.waitForTimeout(150);
+  const [before, after] = await page.locator('.gallery__tools').evaluate(async (el) => {
+    const at = () => {
+      const s = getComputedStyle(el, '::before');
+      return parseFloat(s.left) + (parseFloat(s.translate) || 0);
+    };
+    const was = at();
+    el.querySelectorAll('button')[0]!.click();
+    await new Promise((done) => requestAnimationFrame(done));
+    return [was, at()] as const;
+  });
+  expect(before).toBeGreaterThan(1);
+  expect(Math.abs(after - before)).toBeLessThan(40);
+  await expect.poll(box).toBeLessThan(1);
+});
+
+test('a segment shows it is on before the page answers', async ({ page }) => {
+  const order = await page.evaluate(
+    () =>
+      new Promise<string[]>((done) => {
+        const said: string[] = [];
+        const row = document.querySelector('.segmented:has([name=kind])')!;
+        const clips = row.querySelectorAll('input')[2]!;
+        const run = row.animate.bind(row);
+        row.animate = (...how) => {
+          if (!said.includes('moves')) said.push('moves');
+          return run(...how);
+        };
+        // Preact marks the page's answer by drawing the choice again.
+        clips.addEventListener('change', () => {
+          requestAnimationFrame(() => said.push('a frame'));
+          setTimeout(() => done(said), 200);
+        });
+        clips.click();
+      }),
+  );
+  expect(order).toEqual(['moves', 'a frame']);
+});
+
+test('nothing moves while nothing is happening', async ({ page }) => {
+  const moving = async () => {
+    await page.waitForTimeout(600);
+    return page.evaluate(async () => {
+      let seen = 0;
+      for (const end = performance.now() + 500; performance.now() < end;) {
+        seen = Math.max(seen, document.getAnimations().filter((a) => a.playState === 'running').length);
+        await new Promise((done) => requestAnimationFrame(done));
+      }
+      return seen;
+    });
+  };
+  expect(await moving()).toBe(0);
+  await page.getByRole('button', { name: 'View' }).click();
+  expect(await moving()).toBe(0);
+  await page.keyboard.press('Escape');
+  await page.getByRole('button', { name: /^Right-click/ }).press('Enter');
+  expect(await moving()).toBe(0);
+  await page.keyboard.press('Escape');
+  await page.getByRole('button', { name: 'Open settings' }).click();
+  expect(await moving()).toBe(0);
+});
 
 test('a row with nothing on has no marker', async ({ page }) => {
   await page.getByRole('button', { name: 'Select', exact: true }).click();

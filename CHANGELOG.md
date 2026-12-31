@@ -1,10 +1,19 @@
 # Changelog
 
+## 0.2.1 (31 December 2026)
+
+- **Fixed:** in Safari, the marker under the page that is on pulsed for ever.
+- **Fixed:** the marker waited for a busy page, so its slide was often lost. It now moves on the graphics layer, and `Segmented` calls `onChange` a frame after the choice shows.
+- **Fixed:** in Safari, Escape in a pop-up panel gives the keyboard back to its button.
+- The marker slides in Firefox too.
+- **To do in an app:** give each `.slides` row `ref={slides}`. Without it the marker goes straight to its place.
+- The browser tests run in Chrome's, Safari's and Firefox's engines.
+
 ## 0.2.0 (31 December 2026)
 
 Movement, all of it skipped when the reader or their device asks for less.
 
-- **What is on slides to the next choice:** `Segmented` does it already. Put `.slides` round any other row of buttons (`aria-pressed`) or links (`aria-current`), and add `.slides--line` for a line under it. CSS only. A browser that can't slide it moves it straight there.
+- **What is on slides to the next choice:** `Segmented` does it already. Put `.slides` round any other row of buttons (`aria-pressed`) or links (`aria-current`), and add `.slides--line` for a line under it.
 - **Arriving:** dialogs rise, and menus and panels grow from where they were asked for.
 - **Pressing:** buttons give a little.
 - **High contrast:** what is on has an outline when a device uses its own colours.

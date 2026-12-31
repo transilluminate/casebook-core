@@ -13,7 +13,7 @@ Then open http://127.0.0.1:4750 for the gallery: every control on one page.
 
 Each app pins a version, so a change here reaches an app only when that app takes it:
 
-    pnpm add "git+https://github.com/transilluminate/casebook-core.git#v0.2.0"
+    pnpm add "git+https://github.com/transilluminate/casebook-core.git#v0.2.1"
 
 ```ts
 import 'casebook-core/fonts.css';
@@ -34,13 +34,13 @@ resolve: { dedupe: ['preact', 'lucide-preact'] },
 
 ## What's here
 
-|                     |                                                                                                     |
-| ------------------- | --------------------------------------------------------------------------------------------------- |
-| `styles/tokens.css` | Colours, type, space, corners and depth, in light, dark and print. **The only place colours live.** |
-| `styles/fonts.css`  | Atkinson Hyperlegible and Source Serif, self-hosted                                                 |
-| `styles/core.css`   | The page and every shared control                                                                   |
-| `src/`              | `Dialog`, `Menu`, `Pop`, `Segmented`, `SettingsFields`, `Footer`, `createSettings`, `createStorage` |
-| `gallery/`          | All of it on one page, which the browser tests drive                                                |
+|                     |                                                                                                               |
+| ------------------- | ------------------------------------------------------------------------------------------------------------- |
+| `styles/tokens.css` | Colours, type, space, corners and depth, in light, dark and print. **The only place colours live.**           |
+| `styles/fonts.css`  | Atkinson Hyperlegible and Source Serif, self-hosted                                                           |
+| `styles/core.css`   | The page and every shared control                                                                             |
+| `src/`              | `Dialog`, `Menu`, `Pop`, `Segmented`, `SettingsFields`, `Footer`, `slides`, `createSettings`, `createStorage` |
+| `gallery/`          | All of it on one page, which the browser tests drive                                                          |
 
 ## What belongs here
 

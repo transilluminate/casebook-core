@@ -16,6 +16,7 @@ import {
   Pop,
   Segmented,
   SettingsFields,
+  slides,
   type Section,
 } from '../src/index.ts';
 
@@ -64,7 +65,7 @@ function Gallery() {
             </button>
           </div>
           <div class="gallery__row">
-            <div class="gallery__tools slides" role="group" aria-label="Tools">
+            <div class="gallery__tools slides" ref={slides} role="group" aria-label="Tools">
               {['Select', 'Box', 'A longer one'].map((t) => (
                 <button key={t} type="button" class="tool" aria-pressed={tool === t} onClick={() => setTool(tool === t ? '' : t)}>
                   {t}
@@ -87,7 +88,7 @@ function Gallery() {
 
         <section class="card">
           <h2>Pages</h2>
-          <nav class="gallery__pages slides slides--line" aria-label="Pages">
+          <nav class="gallery__pages slides slides--line" ref={slides} aria-label="Pages">
             {['Library', 'Find an ECG', 'Find a clip'].map((name, i) => (
               <a
                 key={name}

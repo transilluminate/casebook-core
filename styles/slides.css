@@ -2,8 +2,8 @@
  * What is on slides from one choice to the next. `.segmented` has it; put `.slides` round any other row where at most one
  * thing is on: buttons with aria-pressed, or links with aria-current. Add `.slides--line` for a line under it, not a tint.
  *
- * There is one marker for the row, tied to whichever is on (CSS anchors), so no script measures anything. A browser
- * without anchors shows each one's own colours instead.
+ * There is one marker for the row, tied to whichever is on (CSS anchors). src/slides.ts plays the way there: without it the
+ * marker goes straight to its place, and a browser without anchors shows each one's own colours instead.
  */
 .slides--line > * {
   transition: color var(--duration);
@@ -35,9 +35,6 @@
     background: var(--accent-soft);
     border-radius: var(--radius);
     box-shadow: inset 0 0 0 1px var(--accent-line);
-    transition:
-      inset var(--duration-slide) var(--ease),
-      opacity var(--duration);
   }
   .segmented::before {
     background: var(--paper-raised);
@@ -52,11 +49,6 @@
     background: var(--accent);
     border-radius: 3px 3px 0 0;
     box-shadow: none;
-  }
-  @starting-style {
-    .slides::before {
-      opacity: 0;
-    }
   }
 }
 

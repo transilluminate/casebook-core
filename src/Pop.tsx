@@ -50,7 +50,9 @@ export function Pop({ label, name, children }: Props) {
     const key = (e: KeyboardEvent) => {
       if (e.key !== 'Escape') return;
       e.stopImmediatePropagation();
-      if (box.current!.contains(document.activeElement)) button.current!.focus();
+      // From in here, or from nowhere: Safari gives what is clicked no focus.
+      const at = document.activeElement;
+      if (!at || at === document.body || box.current!.contains(at)) button.current!.focus();
       setOpen(false);
     };
     addEventListener('pointerdown', away, true);
