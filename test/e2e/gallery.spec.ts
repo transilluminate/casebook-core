@@ -197,3 +197,17 @@ test('a row with nothing on has no marker', async ({ page }) => {
   await page.getByRole('button', { name: 'Select', exact: true }).click();
   expect(await page.locator('.gallery__tools').evaluate((el) => getComputedStyle(el, '::before').content)).toBe('none');
 });
+
+test('what is on keeps its look under the pointer', async ({ page }) => {
+  await page.goto('/');
+  const tools = page.getByRole('group', { name: 'Tools' });
+  const on = tools.locator('[aria-pressed="true"]').first();
+  const off = tools.locator('[aria-pressed="false"]').first();
+  const colour = (button: typeof on) => button.evaluate((el) => getComputedStyle(el).backgroundColor);
+  const [before, offBefore] = [await colour(on), await colour(off)];
+  await off.hover();
+  await expect.poll(() => colour(off)).not.toBe(offBefore);
+  await on.hover();
+  await expect.poll(() => colour(off)).toBe(offBefore);
+  expect(await colour(on)).toBe(before);
+});

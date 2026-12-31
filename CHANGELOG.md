@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.5 (31 December 2026)
+
+- **Fixed:** pointing at the button that is on (`aria-pressed` or `aria-current`) covered its tint with grey.
+
 ## 0.2.4 (31 December 2026)
 
 - **Fixed:** a `Dialog` given `fit` was a little narrower than its content, which then scrolled sideways.

@@ -24,7 +24,8 @@
 :is(.button, .icon-button, .tool):active:not(:disabled, [aria-disabled='true']) {
   scale: 0.97;
 }
-.button:hover:not(:disabled) {
+/* What is on keeps its look under the pointer. */
+.button:hover:not(:disabled, [aria-pressed='true'], [aria-current]) {
   background: color-mix(in srgb, var(--accent) 88%, var(--ink));
 }
 .button--quiet {
@@ -33,7 +34,7 @@
   border-color: var(--rule);
   box-shadow: var(--shadow-card);
 }
-.button--quiet:hover:not(:disabled) {
+.button--quiet:hover:not(:disabled, [aria-pressed='true'], [aria-current]) {
   background: var(--paper-sunk);
 }
 .button--quiet[aria-pressed='true'] {
@@ -78,7 +79,7 @@
     background-color var(--duration),
     scale var(--duration) var(--ease);
 }
-.icon-button:hover:not(:disabled) {
+.icon-button:hover:not(:disabled, [aria-pressed='true'], [aria-current]) {
   color: var(--ink);
   background: var(--paper-sunk);
 }
@@ -134,7 +135,7 @@
     background-color var(--duration),
     scale var(--duration) var(--ease);
 }
-.tool:hover:not(:disabled) {
+.tool:hover:not(:disabled, [aria-pressed='true'], [aria-current]) {
   background: var(--paper-sunk);
 }
 .tool:disabled {
